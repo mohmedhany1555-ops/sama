@@ -1,65 +1,80 @@
-import Image from "next/image";
-
+// src/app/page.js
 export default function Home() {
+  const subjects = [
+    { 
+      id: 1, 
+      title: "الإطار الجغرافي والزمني", 
+      path: "/subject1", 
+      color: "from-amber-100 to-orange-200", 
+      icon: "🌍",
+      desc: "استكشف عوامل قيام الحضارة والنيل[cite: 1]" 
+    },
+    { 
+      id: 2, 
+      title: "ملامح الدولة المصرية", 
+      path: "/subject2", 
+      color: "from-blue-100 to-cyan-200", 
+      icon: "🏛️",
+      desc: "رحلة عبر بناء الأهرامات وعصور الرخاء[cite: 1]" 
+    },
+    { 
+      id: 3, 
+      title: "الجوانب الحضارية", 
+      path: "/subject3", 
+      color: "from-emerald-100 to-teal-200", 
+      icon: "📜",
+      desc: "تعرف على العلوم، الطب، ونظام الحكم[cite: 1]" 
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    // الخلفية العامة للصفحة بتدرج لوني ناعم
+    <div className="min-h-[80vh] flex flex-col items-center justify-center py-10">
+      
+      {/* عنوان الصفحة مع تأثير لوني */}
+      <div className="text-center mb-16 space-y-4">
+        <h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-l from-blue-900 to-blue-600 pb-2">
+          مرحباً بك في رحلة عبر التاريخ المصري
+        </h1>
+        <p className="text-slate-600 text-xl font-medium">
+          اختر أحد الأبواب لتبدأ مغامرتك التعليمية
+        </p>
+      </div>
+
+      {/* الكروت التعليمية */}
+      <div className="grid md:grid-cols-3 gap-8 w-full max-w-6xl">
+        {subjects.map((sub) => (
+          <a 
+            key={sub.id} 
+            href={sub.path} 
+            className={`
+              group relative overflow-hidden bg-gradient-to-br ${sub.color} 
+              p-1 rounded-3xl transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-blue-100
+            `}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            <div className="bg-white/60 backdrop-blur-sm p-8 rounded-[1.4rem] h-full flex flex-col items-center text-center">
+              <span className="text-5xl mb-4 group-hover:animate-bounce transition-all">
+                {sub.icon}
+              </span>
+              <h2 className="text-2xl font-bold text-slate-800 mb-3">
+                {sub.title}
+              </h2>
+              <p className="text-slate-700 text-sm leading-relaxed">
+                {sub.desc}
+              </p>
+              
+              <div className="mt-6 font-bold text-blue-700 flex items-center gap-2 group-hover:gap-4 transition-all">
+                ابدأ الدرس 
+                <span>←</span>
+              </div>
+            </div>
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        ))}
+      </div>
+
+      {/* ديكور إضافي في الخلفية (اختياري) */}
+      <div className="fixed top-20 right-10 w-64 h-64 bg-blue-100/50 rounded-full blur-3xl -z-10 animate-pulse"></div>
+      <div className="fixed bottom-10 left-10 w-72 h-72 bg-amber-100/50 rounded-full blur-3xl -z-10"></div>
     </div>
   );
 }
